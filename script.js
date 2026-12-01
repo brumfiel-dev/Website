@@ -124,9 +124,9 @@
     var storiesChart = document.getElementById('stories-chart');
     var RSS_URL = 'https://feeds.npr.org/279612138/rss.xml';
 
-    // Two CORS proxies — if the first fails, we try the second
+    // Netlify function (same origin, no CORS issues), with a fallback proxy
     var PROXY_URLS = [
-        'https://api.codetabs.com/v1/proxy/?quest=' + RSS_URL,
+        '/.netlify/functions/rss-proxy',
         'https://api.allorigins.win/raw?url=' + encodeURIComponent(RSS_URL)
     ];
 
